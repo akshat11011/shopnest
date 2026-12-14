@@ -6,7 +6,9 @@ A full-stack online store built with **MongoDB, Express, React and Node.js** (Ty
 Customers browse, search, filter, add to cart, pay (Razorpay, test mode) and track orders. Admins manage
 products and orders and see a sales dashboard.
 
-**Live demo:** _coming soon_ · Demo logins are one click on the login page (a customer, and a **read-only** admin).
+**Live demo: https://shopnest-iota-eight.vercel.app** · Demo logins are one click on the login page (a customer, and a **read-only** admin).
+
+> Hosted on free plans: the first request after a quiet period can take ~50 seconds while the API wakes up.
 
 ![Home page](docs/screenshots/home.png)
 
