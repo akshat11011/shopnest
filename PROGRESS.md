@@ -23,12 +23,13 @@ Rules: no fabricated claims on the CV; no `Co-Authored-By: Claude` lines in comm
 - [x] Extras: read-only demo admin, CSRF origin + JSON-only guard, refresh-token reuse detection, unpaid-order expiry, guest-cart merge
 
 ## Phase 2 — Frontend (React + Vite + RTK Query + Tailwind)
-- [ ] Shop: home, catalog with filters (URL query params), product page, reviews
-- [ ] Cart, checkout (Razorpay / mock), order history + order detail
-- [ ] Auth pages, protected routes, admin-only routes
-- [ ] Admin: products (create/edit/delete, image upload), orders (status), dashboard charts
-- [ ] Responsive + dark mode + loading/error/empty states + accessibility basics
-- [ ] Tests (Vitest + RTL) + browser E2E run
+- [x] Shop: home, catalog with filters (URL query params), product page, reviews
+- [x] Cart, checkout (Razorpay / mock), order history + order detail
+- [x] Auth pages, protected routes, admin-only routes
+- [x] Admin: products (create/edit/delete, image upload), orders (status), dashboard charts
+- [x] Responsive + dark mode + loading/error/empty states + accessibility basics
+- [x] Tests: 21 web (Vitest + RTL + MSW, strict unhandled-request mode; mutation check: break refresh dedupe → 1 fails) + 24-step Edge E2E (guest cart, merge on login, checkout, demo pay, cancel, review, read-only admin, real admin upload/create/ship, dark mode, phone)
+- [x] Session hint cookie (guests make no /auth calls), admin dashboard lazy-loaded (shopper bundle ~150 kB gzip)
 
 ## Phase 3 — Ship
 - [ ] Docker Compose (mongo + api + web)

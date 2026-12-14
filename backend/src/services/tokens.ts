@@ -8,6 +8,8 @@ import type { Role } from '../middleware/auth';
 
 export const ACCESS_COOKIE = 'sn_access';
 export const REFRESH_COOKIE = 'sn_refresh';
+/** Not a secret: just tells the website "a session exists", so guests skip the session check. */
+export const HINT_COOKIE = 'sn_session';
 /** Two tabs refreshing at the same moment both present the same token; allow that briefly. */
 const REUSE_GRACE_MS = 10_000;
 
@@ -47,11 +49,13 @@ export async function startSession(res: Response, user: SessionUser, family?: st
   const refresh = await issueRefreshToken(user.id, family);
   res.cookie(ACCESS_COOKIE, signAccessToken(user), { ...cookieBase, path: '/', maxAge: env.accessTtlSeconds * 1000 });
   res.cookie(REFRESH_COOKIE, refresh, { ...cookieBase, path: '/api/auth', maxAge: env.refreshTtlDays * 86_400_000 });
+  res.cookie(HINT_COOKIE, '1', { ...cookieBase, httpOnly: false, path: '/', maxAge: env.refreshTtlDays * 86_400_000 });
 }
 
 export function clearSessionCookies(res: Response) {
   res.clearCookie(ACCESS_COOKIE, { ...cookieBase, path: '/' });
   res.clearCookie(REFRESH_COOKIE, { ...cookieBase, path: '/api/auth' });
+  res.clearCookie(HINT_COOKIE, { ...cookieBase, httpOnly: false, path: '/' });
 }
 
 /**

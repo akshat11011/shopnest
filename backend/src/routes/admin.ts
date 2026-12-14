@@ -1,11 +1,12 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { ORDER_STATUSES, OrderModel, toClientOrder } from '../models/Order';
-import { ProductModel } from '../models/Product';
+import { ProductModel, toClientProduct } from '../models/Product';
 import { UserModel } from '../models/User';
 import { objectId, parse } from '../middleware/validate';
 import { requireAdmin } from '../middleware/auth';
 import { changeStatus } from '../services/orders';
+import { HttpError } from '../utils/HttpError';
 import { listProducts } from './products';
 
 export const adminRouter = Router();
@@ -65,6 +66,13 @@ adminRouter.get('/stats', async (req, res) => {
 
 adminRouter.get('/products', async (req, res) => {
   res.json(await listProducts(req.query, true));
+});
+
+/** One product by id, including hidden ones (for the edit form). */
+adminRouter.get('/products/:id', async (req, res) => {
+  const product = await ProductModel.findById(parse(objectId, req.params.id)).lean();
+  if (!product) throw new HttpError(404, 'Product not found');
+  res.json({ product: toClientProduct(product) });
 });
 
 adminRouter.get('/orders', async (req, res) => {
