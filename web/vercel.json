@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://SHOPNEST_API_HOST/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://shopnest-api-onv2.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
