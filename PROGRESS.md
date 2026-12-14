@@ -37,5 +37,6 @@ Rules: no fabricated claims on the CV; no `Co-Authored-By: Claude` lines in comm
 - [x] README + HOW_IT_WORKS.md (interview guide)
 - [x] GitHub repo github.com/akshat11011/shopnest + push
 - [x] Deploy: Atlas db `shopnest`, Render https://shopnest-api-onv2.onrender.com, Vercel https://shopnest-iota-eight.vercel.app (CLIENT_ORIGIN set)
-- [ ] Optional: Razorpay test keys + Cloudinary (user, in Render dashboard only)
+- [x] Razorpay test keys on Render: live order → Razorpay window → paid (verified by user 2026-12-14)
+- [ ] Optional: Cloudinary (admin uploads survive restarts; demo admin is read-only so not needed for the demo)
 - [x] Live test (Edge: browse, search, guest cart, login via Vercel→Render cookies, pay, cancel/restock, demo admin read-only) + link in README

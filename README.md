@@ -80,6 +80,7 @@ cd web && npm install && npm run dev         # website on http://localhost:5173
 ```
 Demo logins: `demo@shopnest.dev` (customer) and `admin@shopnest.dev` (read-only admin), password `ShopNestDemo1`.
 Without Razorpay keys, checkout uses a built-in demo payment window that is signed and verified the same way.
+The live demo uses **Razorpay test mode**: pay with UPI ID `success@razorpay` or a Razorpay test card (no real money).
 
 ## Tests
 
