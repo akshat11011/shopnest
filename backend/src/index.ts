@@ -7,8 +7,9 @@ import { payments } from './services/payments';
 
 async function main() {
   const { inMemory } = await connectDB();
-  // A fresh in-memory database starts empty, so fill it with the demo catalog.
-  if (inMemory) await seedDatabase({ quiet: true });
+  // A fresh database starts empty: fill it with the demo catalog (in-memory always; a real one if
+  // SEED_IF_EMPTY=true, e.g. Docker Compose). seedDatabase does nothing if products already exist.
+  if (inMemory || process.env.SEED_IF_EMPTY === 'true') await seedDatabase({ quiet: !process.env.SEED_IF_EMPTY });
 
   const app = createApp();
   app.listen(env.port, () => {

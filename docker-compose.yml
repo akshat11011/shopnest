@@ -1,0 +1,45 @@
+# Whole stack with one command:  docker compose up --build   →  http://localhost:8080
+services:
+  mongo:
+    image: mongo:8
+    # A one-node replica set: placing an order uses a MongoDB transaction, which needs one.
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Initialise the replica set on first start, then report healthy.
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  api:
+    build: ./backend
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/shopnest?replicaSet=rs0
+      # Local-only defaults. Real deployments set their own long random secrets.
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-docker-access-secret-change-me}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-local-docker-refresh-secret-change-me}
+      CLIENT_ORIGIN: http://localhost:8080
+      TRUST_PROXY: 1
+      SEED_IF_EMPTY: "true"
+      UPLOAD_DIR: /app/uploads
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      CLOUDINARY_URL: ${CLOUDINARY_URL:-}
+    volumes:
+      - uploads:/app/uploads
+
+  web:
+    build: ./web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:
+  uploads:

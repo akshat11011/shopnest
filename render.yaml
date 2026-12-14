@@ -1,0 +1,34 @@
+# Render Blueprint: deploys the API from this repo (free plan).
+# Render → New → Blueprint → pick this repo. You'll be asked for the values marked sync: false.
+services:
+  - type: web
+    name: shopnest-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGOMS_DISABLE_POSTINSTALL # skip the test-only MongoDB download during build
+        value: "1"
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: SEED_IF_EMPTY # fill an empty database with the demo catalog on first start
+        value: "true"
+      - key: MONGODB_URI # MongoDB Atlas connection string, database name: shopnest
+        sync: false
+      - key: CLIENT_ORIGIN # the Vercel website address, e.g. https://shopnest-xxxx.vercel.app
+        sync: false
+      - key: RAZORPAY_KEY_ID # optional: Razorpay TEST key id (rzp_test_...)
+        sync: false
+      - key: RAZORPAY_KEY_SECRET # optional: Razorpay TEST key secret
+        sync: false
+      - key: CLOUDINARY_URL # optional: cloudinary://key:secret@cloud_name (needed for admin uploads to survive restarts)
+        sync: false

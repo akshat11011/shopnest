@@ -32,9 +32,9 @@ Rules: no fabricated claims on the CV; no `Co-Authored-By: Claude` lines in comm
 - [x] Session hint cookie (guests make no /auth calls), admin dashboard lazy-loaded (shopper bundle ~150 kB gzip)
 
 ## Phase 3 — Ship
-- [ ] Docker Compose (mongo + api + web)
-- [ ] GitHub Actions CI
-- [ ] README + HOW_IT_WORKS.md (interview guide)
-- [ ] GitHub repo (user creates) + push
+- [x] Docker Compose (mongo replica set + api + nginx web); verified by the CI smoke job (Docker Desktop not running locally)
+- [x] GitHub Actions CI
+- [x] README + HOW_IT_WORKS.md (interview guide)
+- [x] GitHub repo github.com/akshat11011/shopnest + push
 - [ ] Deploy: Atlas db `shopnest`, Render (API), Vercel (web), Cloudinary + Razorpay test keys (user, in dashboards only)
 - [ ] Live test + links in README
